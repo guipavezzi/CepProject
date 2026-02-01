@@ -1,0 +1,161 @@
+﻿@model List<CepModel>
+
+<div class="text-center d-flex justify-content-center align-items-center">
+
+    <form id="cepForm" asp-action="BuscarCep" method="post"
+          class="row g-2 d-flex justify-content-center align-items-center 
+                 border rounded p-4 shadow-sm mx-auto"
+          style="min-height: 200px; max-width: 600px;">
+
+        <h2 class="text-center w-100">Buscar Cep</h2>
+
+        <div class="col-md-6">
+            <input type="text"
+                   inputmode="numeric"
+                   minlength="8"
+                   maxlength="8"
+                   id="cepInput"
+                   name="cep"
+                   class="form-control"
+                   placeholder="Digite o CEP" />
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit"
+                    class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                <span class="material-icons">search</span>
+                Buscar
+            </button>
+        </div>
+    </form>
+
+
+    <form id="ufForm" asp-action="BuscarCepPeloUf"
+          class="row g-2 d-flex justify-content-center align-items-center 
+                 border rounded p-4 shadow-sm mx-auto"
+          style="min-height: 200px; max-width: 600px;">
+
+        <h2 class="text-center w-100">Ceps por Estado</h2>
+
+        <div class="col-md-6">
+            <input type="text"
+                   id="ufInput"
+                   name="uf"
+                   class="form-control text-uppercase"
+                   placeholder="Digite a UF"
+                   maxlength="2" />
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit"
+                    class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                <span class="material-icons">search</span>
+                Buscar
+            </button>
+        </div>
+    </form>
+
+
+    <!-- Modal CEP -->
+    <div class="modal fade" id="cepModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Resultado do CEP</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p><strong>CEP:</strong> <span id="mCep"></span></p>
+                    <p><strong>Logradouro:</strong> <span id="mLogradouro"></span></p>
+                    <p><strong>Bairro:</strong> <span id="mBairro"></span></p>
+                    <p><strong>Cidade:</strong> <span id="mLocalidade"></span></p>
+                    <p><strong>UF:</strong> <span id="mUf"></span></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal UF -->
+    <div class="modal fade" id="ufModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">CEPs encontrados</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>CEP</th>
+                                <th>Logradouro</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ufTableBody"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- LISTAGEM DE CEPS -->
+<div class="container mt-5">
+
+    <div class="card shadow-sm">
+        <div class="card-header text-center">
+            <h5 class="mb-0">
+                <span class="material-icons align-middle">list</span>
+                CEPs Cadastrados
+            </h5>
+        </div>
+
+        <div class="card-body p-0" style="max-height: 400px; overflow-y: auto;">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>CEP</th>
+                        <th>Logradouro</th>
+                        <th>Bairro</th>
+                        <th>Cidade</th>
+                        <th>UF</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model == null || Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-3">
+                                Nenhum CEP cadastrado
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var cep in Model)
+                        {
+                            <tr>
+                                <td>@cep.Cep</td>
+                                <td>@cep.Logradouro</td>
+                                <td>@cep.Bairro</td>
+                                <td>@cep.Localidade</td>
+                                <td>@cep.Uf</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>
